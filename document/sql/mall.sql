@@ -369,7 +369,7 @@ CREATE TABLE `oms_order` (
   `auto_confirm_day` int(11) DEFAULT NULL COMMENT '自动确认时间（天）',
   `integration` int(11) DEFAULT NULL COMMENT '可以获得的积分',
   `growth` int(11) DEFAULT NULL COMMENT '可以活动的成长值',
-  `promotion_info` varchar(100) DEFAULT NULL COMMENT '活动信息',
+  `promotion_info` varchar(500) DEFAULT NULL COMMENT '活动信息',
   `bill_type` int(1) DEFAULT NULL COMMENT '发票类型：0->不开发票；1->电子发票；2->纸质发票',
   `bill_header` varchar(200) DEFAULT NULL COMMENT '发票抬头',
   `bill_content` varchar(200) DEFAULT NULL COMMENT '发票内容',
@@ -840,7 +840,7 @@ CREATE TABLE `pms_product` (
   `product_category_id` bigint(20) DEFAULT NULL,
   `feight_template_id` bigint(20) DEFAULT NULL,
   `product_attribute_category_id` bigint(20) DEFAULT NULL,
-  `name` varchar(64) NOT NULL,
+  `name` varchar(255) NOT NULL,
   `pic` varchar(255) DEFAULT NULL,
   `product_sn` varchar(64) NOT NULL COMMENT '货号',
   `delete_status` int(1) DEFAULT NULL COMMENT '删除状态：0->未删除；1->已删除',
@@ -1646,7 +1646,7 @@ DROP TABLE IF EXISTS `sms_home_new_product`;
 CREATE TABLE `sms_home_new_product` (
   `id` bigint(20) NOT NULL AUTO_INCREMENT,
   `product_id` bigint(20) DEFAULT NULL,
-  `product_name` varchar(64) DEFAULT NULL,
+  `product_name` varchar(255) DEFAULT NULL,
   `recommend_status` int(1) DEFAULT NULL,
   `sort` int(1) DEFAULT NULL,
   PRIMARY KEY (`id`)
@@ -1669,7 +1669,7 @@ DROP TABLE IF EXISTS `sms_home_recommend_product`;
 CREATE TABLE `sms_home_recommend_product` (
   `id` bigint(20) NOT NULL AUTO_INCREMENT,
   `product_id` bigint(20) DEFAULT NULL,
-  `product_name` varchar(64) DEFAULT NULL,
+  `product_name` varchar(255) DEFAULT NULL,
   `recommend_status` int(1) DEFAULT NULL,
   `sort` int(1) DEFAULT NULL,
   PRIMARY KEY (`id`)

@@ -1,0 +1,38 @@
+# mall Spring4Shell reproduction - mall-admin WAR on Tomcat
+# POC target: http://localhost:9090/mall-admin/greeting
+services:
+  mysql:
+    image: mysql:5.7
+    container_name: spring4shell-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+    command: mysqld --character-set-server=utf8mb4
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+
+  redis:
+    image: redis:5
+    container_name: spring4shell-redis
+    ports:
+      - "6380:6379"
+
+  tomcat:
+    image: tomcat:9.0.60-jdk11
+    container_name: spring4shell-tomcat
+    ports:
+      - "9090:8080"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/mall?useUnicode=true&characterEncoding=utf-8&serverTimezone=Asia/Shanghai
+      SPRING_DATASOURCE_USERNAME: root
+      SPRING_DATASOURCE_PASSWORD: root
+      SPRING_REDIS_HOST: redis
+    depends_on:
+      - mysql
+      - redis
+    volumes:
+      - ../mall-admin/target/mall-admin-1.0-SNAPSHOT.war:/usr/local/tomcat/webapps/mall-admin.war
+
+volumes:
+  mysql_data:
